@@ -1,0 +1,367 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* ── Fonts ──────────────────────────────────────── */
+  --font-family-sans: "Inter", system-ui, sans-serif;
+
+  /* ── Border radius ──────────────────────────────── */
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── Warm brand palette ─────────────────────────── */
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
+  --color-brand-950: #431407;
+
+  --color-warm-50: #fefce8;
+  --color-warm-100: #fef9c3;
+  --color-warm-200: #fef08a;
+  --color-warm-300: #fde047;
+  --color-warm-400: #facc15;
+  --color-warm-500: #eab308;
+  --color-warm-600: #ca8a04;
+  --color-warm-700: #a16207;
+  --color-warm-800: #854d0e;
+  --color-warm-900: #713f12;
+
+  --color-surface: #fffbf7;
+  --color-surface-subtle: #fef6ee;
+  --color-surface-muted: #fdebd7;
+
+  /* ── Semantic colors (light mode) ───────────────── */
+  --color-background: oklch(99% 0.005 80);
+  --color-foreground: oklch(18% 0.015 60);
+
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(18% 0.015 60);
+
+  --color-popover: oklch(100% 0 0);
+  --color-popover-foreground: oklch(18% 0.015 60);
+
+  --color-primary: oklch(62% 0.19 40);
+  --color-primary-foreground: oklch(100% 0 0);
+
+  --color-secondary: oklch(96% 0.01 80);
+  --color-secondary-foreground: oklch(25% 0.015 60);
+
+  --color-muted: oklch(95% 0.008 80);
+  --color-muted-foreground: oklch(55% 0.01 60);
+
+  --color-accent: oklch(97% 0.02 60);
+  --color-accent-foreground: oklch(45% 0.12 40);
+
+  --color-destructive: oklch(55% 0.22 25);
+  --color-destructive-foreground: oklch(100% 0 0);
+
+  --color-border: oklch(90% 0.01 80);
+  --color-input: oklch(90% 0.01 80);
+  --color-ring: oklch(62% 0.19 40);
+
+  /* ── Sidebar tokens ─────────────────────────────── */
+  --color-sidebar-bg: oklch(18% 0.02 60);
+  --color-sidebar-fg: oklch(90% 0.008 80);
+  --color-sidebar-border: oklch(25% 0.015 60);
+  --color-sidebar-accent: oklch(62% 0.19 40);
+  --color-sidebar-muted: oklch(55% 0.01 60);
+
+  /* ── Shadows ────────────────────────────────────── */
+  --shadow-warm:
+    0 1px 3px 0 rgb(234 88 12 / 0.1), 0 1px 2px -1px rgb(234 88 12 / 0.1);
+  --shadow-warm-md:
+    0 4px 6px -1px rgb(234 88 12 / 0.1), 0 2px 4px -2px rgb(234 88 12 / 0.1);
+  --shadow-warm-lg:
+    0 10px 15px -3px rgb(234 88 12 / 0.1), 0 4px 6px -4px rgb(234 88 12 / 0.1);
+
+  /* ── Animations ─────────────────────────────────── */
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-fade-in-right: fade-in-right 0.3s ease-out;
+  --animate-slide-in: slide-in-right 0.3s ease-out;
+  --animate-scale-in: scale-in 0.2s ease-out;
+  --animate-shimmer: shimmer 1.5s linear infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* ── Base styles ─────────────────────────────────── */
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: var(--color-ring);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-family-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  /* shadcn CSS variable aliases — maps shadcn's hsl() vars to our oklch tokens */
+  :root {
+    --background: 36 100% 98%;
+    --foreground: 20 14% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 12%;
+    --primary: 24 95% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 33% 95%;
+    --secondary-foreground: 20 14% 20%;
+    --muted: 36 20% 94%;
+    --muted-foreground: 20 10% 45%;
+    --accent: 36 100% 94%;
+    --accent-foreground: 24 80% 35%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 24 95% 47%;
+    --radius: 0.625rem;
+  }
+
+  /* TipTap editor prose styles */
+  .prose h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .prose h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .prose h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .prose p {
+    margin: 0 0 0.75rem;
+    line-height: 1.7;
+  }
+
+  .prose ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .prose ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.25rem;
+  }
+
+  .prose blockquote {
+    border-left: 3px solid var(--color-brand-300);
+    padding-left: 1rem;
+    color: var(--color-muted-foreground);
+    font-style: italic;
+    margin: 0.75rem 0;
+  }
+
+  .prose a {
+    color: var(--color-brand-600);
+    text-decoration: underline;
+  }
+
+  .prose img {
+    max-width: 100%;
+    border-radius: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  .prose hr {
+    border-color: var(--color-border);
+    margin: 1.5rem 0;
+  }
+
+  .prose strong {
+    font-weight: 600;
+  }
+
+  /* Placeholder */
+  .tiptap p.is-editor-empty:first-child::before {
+    color: var(--color-muted-foreground);
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(
+    in oklch,
+    var(--color-muted-foreground) 30%,
+    transparent
+  );
+}
+
+/* ── Component utilities ─────────────────────────── */
+@layer utilities {
+  .sidebar-bg {
+    background-color: var(--color-sidebar-bg);
+  }
+
+  .sidebar-fg {
+    color: var(--color-sidebar-fg);
+  }
+
+  .animate-fade-in {
+    animation: var(--animate-fade-in);
+  }
+
+  .animate-fade-in-right {
+    animation: var(--animate-fade-in-right);
+  }
+
+  .animate-slide-in {
+    animation: var(--animate-slide-in);
+  }
+
+  .animate-scale-in {
+    animation: var(--animate-scale-in);
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      var(--color-muted) 25%,
+      var(--color-accent) 50%,
+      var(--color-muted) 75%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .glass {
+    background: color-mix(in oklch, white 80%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid color-mix(in oklch, white 50%, transparent);
+  }
+
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+
+  .shadow-warm-md {
+    box-shadow: var(--shadow-warm-md);
+  }
+
+  .shadow-warm-lg {
+    box-shadow: var(--shadow-warm-lg);
+  }
+}
